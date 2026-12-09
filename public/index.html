@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" content="#6b1020">
   <meta name="description" content="Explora puntajes históricos de admisión UNMSM, compara carreras y revisa un modelo experimental con sus resultados de evaluación.">
   <title>Admisión en datos · UNMSM</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -15,10 +15,12 @@
   <header class="site-header">
     <div class="site-header-inner">
       <a class="site-brand" href="#inicio" data-page="inicio" aria-current="page">
-        <img src="/imagenes/escudo-unmsm.png" alt="" width="36" height="42">
-        <span>Admisión en datos <small>UNMSM</small></span>
+        Admisión en datos
       </a>
-      <nav class="site-nav" aria-label="Principal">
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Principal">
         <a href="#explorar" data-page="explorar">Carreras</a>
         <a href="#comparar" data-page="comparar">Comparar</a>
         <a href="#estimacion" data-page="estimacion">Simular</a>
@@ -26,18 +28,18 @@
       </nav>
     </div>
   </header>
-  <div class="site-workspace">
-    <main class="site-main" id="contenido" tabindex="-1">
-      <div class="loading" role="status">Cargando el histórico de admisión…</div>
-    </main>
-    <footer class="site-footer">
-      <div>
-        <span>Desarrollado por <strong>Luis Mario Saldaña</strong></span>
+  <main class="site-main" id="contenido" tabindex="-1">
+    <div class="container loading" role="status">Cargando el histórico de admisión…</div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-credit">
+        <p>Desarrollado por <strong>Luis Mario Saldaña</strong></p>
         <p>Proyecto independiente de la UNMSM.</p>
       </div>
-      <a class="linkedin-link" href="https://www.linkedin.com/in/mario-saldana-sanchez/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span> LinkedIn</a>
-    </footer>
-  </div>
+      <a class="button button--footer" href="https://www.linkedin.com/in/mario-saldana-sanchez/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
   <noscript>Activa JavaScript para consultar las tablas, gráficos y el modelo.</noscript>
 </body>
