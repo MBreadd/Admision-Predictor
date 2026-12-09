@@ -5,13 +5,13 @@ const root = document.querySelector('#contenido');
 let data;
 let model = null;
 let modelError = '';
-const state = { page: 'estimacion', query: '', site: 'todas', period: '', selected: '', option: 'primera', compareA: '', compareB: '', forecastFor: '' };
-const pages = { explorar: 'Explorador histórico', comparar: 'Dashboard analítico', estimacion: 'Simulador predictivo', datos: 'Fuentes y metodología' };
+const state = { page: 'explorar', query: '', site: 'todas', period: '', selected: '', option: 'primera', compareA: '', compareB: '', forecastFor: '' };
+const pages = { explorar: 'Cortes de admisión', comparar: 'Comparar puntajes', estimacion: 'Simular un corte', datos: 'Fuentes y metodología' };
 const byId = id => data.carreras.find(c => c.id === id);
 const rowFor = (career, period = state.period) => career?.historial.find(r => r.proceso === period);
 const displayName = career => nombre(career.nombre);
 const fullName = career => nombre(career.etiqueta);
-const header = (title, description) => `<header class="page-head"><h1>${title}</h1><p class="subtitle">${description}</p></header>`;
+const header = (title, description, coverage = '') => `<header class="page-head"><div><h1>${title}</h1><p class="subtitle">${description}</p></div>${coverage ? `<p class="page-coverage">${coverage}</p>` : ''}</header>`;
 const numberOption = state => state === 'primera' ? '1.ª' : '2.ª';
 function options(careers, selected) {
   return careers.map(c => `<option value="${c.id}" ${c.id === selected ? 'selected' : ''}>${e(fullName(c))}</option>`).join('');
@@ -117,9 +117,18 @@ function explorePage() {
   const summary = data.resumen.find(r => r.proceso === state.period);
   const totalLabels = data.carreras.filter(c => rowFor(c)?.observado).length;
   const sites = [...new Set(data.carreras.map(c => c.sede))].sort();
-  root.innerHTML = header('Explorador histórico', 'Consulta los cortes por carrera, sede y proceso.') +
-    `<section class="summary" aria-label="Resumen del proceso"><div class="summary-card"><span class="label">Registros del proceso</span><strong class="value">${n(summary?.registros)}</strong><span class="detail">${p(state.period)} · incluye ausencias</span></div><div class="summary-card"><span class="label">Ingresantes observados</span><strong class="value">${n(summary?.ingresantes)}</strong><span class="detail">Primera y segunda opción</span></div><div class="summary-card"><span class="label">Etiquetas con registros</span><strong class="value">${n(totalLabels)}</strong><span class="detail">Carrera / sede, sin fusionar nombres</span></div><div class="summary-card highlight"><span class="label">Procesos en el histórico</span><strong class="value">${data.procesos.length.toString().padStart(2,'0')}</strong><span class="detail">${p(data.procesos[0])} a ${p(data.ultimo_proceso)}</span></div></section>
-    <section class="filters" aria-label="Filtros de búsqueda"><div class="field search"><label for="search">BUSCAR CARRERA</label><input type="search" id="search" placeholder="Medicina, ingeniería de sistemas, derecho…" value="${e(state.query)}" autocomplete="off"></div><div class="field site"><label for="site">SEDE EN LA ETIQUETA</label><select id="site"><option value="todas">Todas las sedes</option>${sites.map(s => `<option value="${e(s)}" ${s === state.site ? 'selected' : ''}>${e(sede(s))}</option>`).join('')}</select></div><div class="field process"><label for="period">PROCESO</label><select id="period">${data.procesos.map(v => `<option value="${v}" ${v === state.period ? 'selected' : ''}>${p(v)}</option>`).join('')}</select></div></section>
+  const coverage = `Histórico de ${p(data.procesos[0])} a ${p(data.ultimo_proceso)}`;
+  root.innerHTML = header('Cortes de admisión', 'Consulta los puntajes de corte por carrera, sede y proceso.', coverage) +
+    `<section class="summary" aria-label="Resumen de ${p(state.period)}">
+      <div class="summary-card"><span class="label">Registros</span><strong class="value">${n(summary?.registros)}</strong><span class="detail">Incluye ausencias</span></div>
+      <div class="summary-card"><span class="label">Ingresantes observados</span><strong class="value">${n(summary?.ingresantes)}</strong><span class="detail">Primera y segunda opción</span></div>
+      <div class="summary-card"><span class="label">Etiquetas con registros</span><strong class="value">${n(totalLabels)}</strong><span class="detail">Carreras y sedes</span></div>
+    </section>
+    <section class="filters" aria-label="Filtros de búsqueda">
+      <div class="field search"><label for="search">Buscar carrera</label><input type="search" id="search" placeholder="Medicina, ingeniería de sistemas, derecho…" value="${e(state.query)}" autocomplete="off"></div>
+      <div class="field site"><label for="site">Sede en el nombre</label><select id="site"><option value="todas">Todas las sedes</option>${sites.map(s => `<option value="${e(s)}" ${s === state.site ? 'selected' : ''}>${e(sede(s))}</option>`).join('')}</select></div>
+      <div class="field process"><label for="period">Proceso</label><select id="period">${data.procesos.map(v => `<option value="${v}" ${v === state.period ? 'selected' : ''}>${p(v)}</option>`).join('')}</select></div>
+    </section>
     <div class="explore-grid"><section class="panel"><div class="panel-title"><h2>Carreras y sedes</h2><span class="count" id="list-count"></span></div><div class="career-list" id="career-list" aria-label="Resultados de búsqueda"></div></section><div id="detail"></div></div>
     <aside class="under-grid"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>Un corte histórico es el menor puntaje observado entre los ingresantes. No es un requisito fijo ni una garantía de ingreso.</span></aside>`;
   updateExploreResults();
@@ -130,7 +139,7 @@ function explorePage() {
 
 function comparePage() {
   const a = byId(state.compareA), b = byId(state.compareB);
-  root.innerHTML = header('Dashboard analítico', 'Compara los cortes de primera opción de dos carreras.') +
+  root.innerHTML = header('Comparar puntajes', 'Consulta cómo cambiaron los cortes de primera opción de dos carreras.') +
     `<div class="compare-filters"><div class="field"><label for="compare-a">PRIMERA CARRERA</label><select id="compare-a">${options(data.carreras,state.compareA)}</select></div><div class="field"><label for="compare-b">SEGUNDA CARRERA</label><select id="compare-b">${options(data.carreras,state.compareB)}</select></div></div>
     <div class="comparison-layout"><section class="panel"><div class="panel-title"><h2>Evolución del corte de primera opción</h2><span class="count">Puntos</span></div>${lineChart([{name: fullName(a), values: a.historial.map(r => r.corte_primera)}, {name: fullName(b), values: b.historial.map(r => r.corte_primera)}], 'Comparación de cortes de dos carreras', '', false)}<div class="legend-multi"><span><i class="dot-1"></i>${e(fullName(a))}</span><span><i class="dot-2"></i>${e(fullName(b))}</span></div>
     <div class="table-container"><table><thead><tr><th>Proceso</th><th>Carrera 1</th><th>Carrera 2</th></tr></thead><tbody>${data.procesos.map((period,i) => `<tr><td>${p(period)}</td><td>${n(a.historial[i].corte_primera,3)}</td><td>${n(b.historial[i].corte_primera,3)}</td></tr>`).join('')}</tbody></table></div><div class="note">Un espacio vacío indica que no hay un corte observado; no se une la curva a través del hueco.</div></section>
@@ -154,9 +163,8 @@ function forecastResult(career) {
   if (modelError) return `<h2>Modelo no disponible</h2><p>${e(modelError)}</p><a class="text-link" href="#explorar">Consultar el histórico</a>`;
   if (!model) return '<h2>Cargando el modelo…</h2>';
   if (state.forecastFor !== career.id) {
-    return `<span class="result-target" aria-hidden="true"></span>
-      <h2>Panel de resultados</h2>
-      <p>Elige un programa y genera la estimación para ver su puntaje de corte.</p>`;
+    return `<h2>Resultado</h2>
+      <p>Elige una carrera y pulsa «Generar estimación».</p>`;
   }
 
   const variables = prepararVariables(career.historial, model.proceso_objetivo);
@@ -182,12 +190,11 @@ function forecastPage() {
   state.selected = career.id;
   const target = model ? p(model.proceso_objetivo).split('-') : ['—', '—'];
 
-  root.innerHTML = `<section class="simulator" aria-labelledby="simulator-title">
+  root.innerHTML = header('Simular un corte', 'Consulta la estimación histórica de primera opción.') +
+    `<section class="simulator" aria-label="Simulador de corte">
     <form class="simulator-form" id="forecast-form">
-      <h1 id="simulator-title">Configurar simulación</h1>
-      <p class="simulator-description">Estima el puntaje de corte de primera opción.</p>
       <div class="field">
-        <label for="forecast-career">Programa académico</label>
+        <label for="forecast-career">Carrera y sede</label>
         <select id="forecast-career">${options(data.carreras, career.id)}</select>
       </div>
       <dl class="simulator-period">
@@ -195,7 +202,7 @@ function forecastPage() {
         <div><dt>Proceso</dt><dd>${model ? `Proceso ${target[1]}` : '—'}</dd></div>
       </dl>
       <p class="simulator-note"><strong>Simulación histórica</strong><br>Datos de admisión hasta ${p(data.ultimo_proceso)}.</p>
-      <button class="primary-btn simulator-submit" type="submit" ${model ? '' : 'disabled'}>Generar estimación <span aria-hidden="true">›</span></button>
+      <button class="primary-btn simulator-submit" type="submit" ${model ? '' : 'disabled'}>Generar estimación</button>
     </form>
     <section class="simulator-results" id="forecast-result" aria-label="Resultado de la simulación" aria-live="polite">
       ${forecastResult(career)}
@@ -236,13 +243,12 @@ function dataPage() {
 
 function render() {
   const route = location.hash.slice(1);
-  state.page = Object.hasOwn(pages, route) ? route : 'estimacion';
-  root.classList.toggle('site-main--document', state.page !== 'estimacion');
+  state.page = Object.hasOwn(pages, route) ? route : 'explorar';
   document.querySelectorAll('[data-page]').forEach(link => {
     const active = link.dataset.page === state.page;
     if (active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
   });
-  document.title = `${pages[state.page]} · Data Admisión UNMSM`;
+  document.title = `${pages[state.page]} · Admisión en datos UNMSM`;
   ({explorar:explorePage,comparar:comparePage,estimacion:forecastPage,datos:dataPage})[state.page]();
 }
 async function start() {
@@ -252,8 +258,8 @@ async function start() {
     data = await response.json();
     if (data.version !== 1 || !data.carreras?.length || !data.procesos?.length) throw new Error('El histórico no tiene el formato esperado.');
     state.period = data.ultimo_proceso;
-    state.selected = data.carreras.find(c => c.etiqueta === 'medicina humana')?.id ?? data.carreras[0].id;
-    state.compareA = data.carreras.find(c => c.etiqueta === 'ingenieria de sistemas')?.id ?? state.selected;
+    state.selected = data.carreras.find(c => c.etiqueta === 'ingenieria de sistemas')?.id ?? data.carreras[0].id;
+    state.compareA = state.selected;
     state.compareB = data.carreras.find(c => c.etiqueta === 'ingenieria de software')?.id ?? data.carreras[1]?.id ?? state.selected;
     render();
     window.addEventListener('hashchange', () => { render(); window.scrollTo(0,0); });
