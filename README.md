@@ -1,104 +1,36 @@
 # Admisión en datos · UNMSM
 
-Explora los puntajes de corte de San Marcos, compara carreras y prueba una estimación histórica de primera opción. El sitio cubre cinco procesos, de **2023-II a 2025-II**.
-
-La web usa HTML, CSS y JavaScript sin dependencias de npm. El análisis y el entrenamiento se hacen en Python en el repositorio de datos. La web carga los archivos JSON exportados y ejecuta el modelo en el navegador.
+Web independiente para explorar los cortes históricos de San Marcos, comparar carreras y simular un corte de primera opción. El histórico actual va de **2023-II a 2025-II**.
 
 ## Ejecutar en local
 
-Necesitas Node.js 20 o posterior. Desde la carpeta que contiene `package.json`, ejecuta:
+Con Node.js 20 o superior, ejecuta este comando desde la carpeta del proyecto.
 
 ```bash
 npm run dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000/). El servidor local permite que la página cargue los archivos JSON. Para detenerlo, pulsa `Ctrl+C`.
+Abre [localhost:3000](http://localhost:3000/).
 
-## Qué puedes hacer
+## Datos y modelo
 
-- **Carreras.** Busca una carrera, filtra por sede y proceso, y consulta los cortes de primera y segunda opción. Puedes descargar su histórico en CSV.
-- **Comparar.** Pon dos carreras lado a lado o calcula la diferencia entre tu puntaje y sus cortes históricos.
-- **Simular.** Consulta una estimación experimental para **2026-I** y revisa cómo le fue al modelo en la prueba.
-- **Metodología.** Consulta de dónde salen los puntajes, cómo se calculan los cortes y descarga los datos agregados en CSV o JSON.
+- [historico.json](public/datos/historico.json) contiene las cifras agregadas por carrera, sede y proceso.
+- [modelo.json](public/datos/modelo.json) contiene el Random Forest ya entrenado y sus métricas. La versión actual simula **2026-I**.
+- [modelo.js](public/js/modelo.js) calcula las variables de los dos procesos anteriores y usa el bosque para estimar el corte en el navegador.
+- [comprobacion.json](public/datos/comprobacion.json) permite verificar que JavaScript reproduzca las predicciones de Python.
 
-## Publicar en Vercel
+En la prueba de 2025-II, el modelo se alejó del corte real por **83,8 puntos en promedio**. Usar el último corte como estimación dio un error promedio de **82,8 puntos**.
 
-Importa el repositorio en Vercel. La configuración del proyecto ya está incluida. [vercel.json](vercel.json)
+## Añadir 2026-I y 2026-II
 
-| Campo | Valor |
-| --- | --- |
-| Framework Preset | Other |
-| Root Directory | Carpeta con `package.json` y `vercel.json` |
-| Build Command | `npm run build` |
-| Output Directory | `public` |
+1. En el proyecto de análisis, incorpora los CSV reales con el bloque «Añadimos procesos 2026-I y 2026-II» de `02_limpieza/02_limpieza.ipynb`. Revisa los nombres de carrera y sede antes de generar el CSV consolidado.
+2. Entrena en Python y regenera los tres JSON juntos con `exportar_para_web.py`. El exportador se distribuyó por separado y debe recuperarse si falta. El notebook antiguo de modelado es un borrador con otras variables.
+3. Reemplaza los tres archivos de `public/datos/` con la misma exportación y ejecuta `npm test`.
 
-El build ejecuta las pruebas y Vercel sirve directamente `public/`. El sitio funciona sin variables de entorno ni procesos de Python en el servidor.
+Con ambos procesos incorporados y el flujo actual de entrenamiento, **2026-II** queda como prueba temporal y **2027-I** como siguiente objetivo experimental.
 
-## Datos y cortes
+## Vercel
 
-El archivo de origen, `resultados_limpio_total.csv`, reúne **131 787 registros** y **116 etiquetas** de carrera o sede, incluidas las variantes de nombres y los destinos de segunda opción. Se publican únicamente cifras agregadas. El histórico carece de información sobre modalidad de admisión y vacantes oficiales.
+Importa el repositorio. La configuración sirve `public/` como sitio estático y ejecuta las pruebas con `npm run build`. [vercel.json](vercel.json)
 
-El corte es el menor puntaje observado entre los ingresantes de un grupo. La primera opción se agrupa por `carrera_1` y proceso. La segunda opción se agrupa por la carrera de destino, `carrera_2`, y proceso. Cuando falta un corte, se conserva como valor nulo.
-
-## Modelo experimental
-
-El Random Forest usa 100 árboles con profundidad máxima de 6, un mínimo de 3 observaciones por hoja y semilla 69. Sus 10 variables se obtienen de los dos procesos anteriores y del ciclo objetivo.
-
-Para evaluar el modelo se usaron **152 filas de 2024-II y 2025-I** en el entrenamiento y se reservó **2025-II completo**, con 81 etiquetas elegibles para la prueba.
-
-| Método | Error absoluto medio |
-| --- | ---: |
-| Random Forest | 83,802 puntos |
-| Usar el último corte observado | 82,846 puntos |
-
-**Cómo leer el error.** Si se estima un corte de 1200 y el corte real es 1150, el error es de 50 puntos. El error absoluto medio (MAE) promedia esa distancia en todos los casos de la prueba. En esta evaluación, usar el último corte obtuvo el menor error.
-
-Después de la prueba se entrenó el modelo final con 233 filas y se exportaron sus árboles a JSON. La simulación de **2026-I** es retrospectiva. Para estimar un examen futuro haría falta ampliar el histórico, revisar los cambios de carreras y evaluar el modelo con nuevos procesos.
-
-## Estructura del proyecto
-
-```text
-public/
-  index.html                 Encabezado, navegación y pie
-  css/estilos.css            Diseño y adaptación a móvil
-  js/app.js                  Portada, herramientas y descargas
-  js/modelo.js               Variables históricas e inferencia
-  js/utilidades.js           Búsqueda y formateo
-  imagenes/                  Escudo e imágenes del sitio
-  datos/
-    historico.json           Resultados agregados por etiqueta y proceso
-    modelo.json              Árboles entrenados y evaluación
-    comprobacion.json        Casos de referencia de Python
-tests/web.test.mjs           Pruebas de datos y del modelo
-servidor.mjs                 Servidor local
-vercel.json                  Configuración de despliegue
-```
-
-## Actualizar los datos
-
-Usa `exportar_para_web.py` en `04_modelado/` del repositorio de análisis. El exportador se entrega por separado y requiere pandas 2.2.3, NumPy y scikit-learn 1.8.0 en el entorno de entrenamiento.
-
-Si el repositorio de análisis y `unmsm-web` están en el mismo directorio, ejecuta desde la raíz del repositorio de análisis:
-
-```bash
-python 04_modelado/exportar_para_web.py data/resultados_limpio_total_3.csv --salida ../unmsm-web/public/datos
-```
-
-Resuelve las equivalencias de carreras en la etapa de limpieza. Revisa la evaluación, ejecuta las pruebas y publica juntos los tres JSON de la misma exportación. Así el histórico y el modelo comparten el identificador del conjunto de datos.
-
-## Pruebas
-
-```bash
-npm test
-```
-
-Las 14 pruebas cubren la consistencia de los agregados, los valores faltantes, la separación temporal de la evaluación y la equivalencia entre las predicciones de Python y JavaScript. `npm run build` ejecuta la misma batería.
-
-## Referencias y autor
-
-- [Configurar un build en Vercel](https://vercel.com/docs/builds/configure-a-build)
-- [RandomForestRegressor en scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html)
-- [Estructura de los árboles de decisión](https://scikit-learn.org/stable/auto_examples/tree/plot_unveil_tree_structure.html)
-- [Variables históricas para series temporales](https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html)
-
-Proyecto independiente de la UNMSM, desarrollado por Luis Mario Saldaña. [LinkedIn](https://www.linkedin.com/in/mario-saldana-sanchez/)
+Proyecto de Luis Mario Saldaña. [LinkedIn](https://www.linkedin.com/in/mario-saldana-sanchez/)
