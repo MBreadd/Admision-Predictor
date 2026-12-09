@@ -12,29 +12,29 @@
 </head>
 <body>
   <a class="skip" href="#contenido">Saltar al contenido</a>
-  <aside class="site-sidebar" aria-label="Navegación del sitio">
-    <a class="site-brand" href="#explorar">
-      <!-- Para usar el escudo, guarda el PNG en public/imagenes/escudo-unmsm.png y cambia el src. -->
-      <img src="/favicon.svg" alt="" width="44" height="44">
-      <span>
-        <strong>Admisión en datos</strong>
-        <small>UNMSM</small>
-      </span>
-    </a>
-    <nav class="site-nav" aria-label="Principal">
-      <a href="#explorar" data-page="explorar" aria-current="page">Explorar carreras</a>
-      <a href="#comparar" data-page="comparar">Comparar puntajes</a>
-      <a href="#estimacion" data-page="estimacion">Simular un corte</a>
-      <a href="#datos" data-page="datos">Fuentes y método</a>
-    </nav>
-    <p class="sidebar-credit">Proyecto independiente</p>
-  </aside>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="#inicio" data-page="inicio" aria-current="page">
+        <img src="/imagenes/escudo-unmsm.png" alt="" width="36" height="42">
+        <span>Admisión en datos <small>UNMSM</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="#explorar" data-page="explorar">Carreras</a>
+        <a href="#comparar" data-page="comparar">Comparar</a>
+        <a href="#estimacion" data-page="estimacion">Simular</a>
+        <a href="#datos" data-page="datos">Metodología</a>
+      </nav>
+    </div>
+  </header>
   <div class="site-workspace">
     <main class="site-main" id="contenido" tabindex="-1">
       <div class="loading" role="status">Cargando el histórico de admisión…</div>
     </main>
     <footer class="site-footer">
-      <span>Desarrollado por <strong>Luis Mario Saldaña</strong></span>
+      <div>
+        <span>Desarrollado por <strong>Luis Mario Saldaña</strong></span>
+        <p>Proyecto independiente de la UNMSM.</p>
+      </div>
       <a class="linkedin-link" href="https://www.linkedin.com/in/mario-saldana-sanchez/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span> LinkedIn</a>
     </footer>
   </div>

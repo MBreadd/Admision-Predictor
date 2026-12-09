@@ -5,8 +5,8 @@ const root = document.querySelector('#contenido');
 let data;
 let model = null;
 let modelError = '';
-const state = { page: 'explorar', query: '', site: 'todas', period: '', selected: '', option: 'primera', compareA: '', compareB: '', forecastFor: '' };
-const pages = { explorar: 'Cortes de admisión', comparar: 'Comparar puntajes', estimacion: 'Simular un corte', datos: 'Fuentes y metodología' };
+const state = { page: 'inicio', query: '', site: 'todas', period: '', selected: '', option: 'primera', compareA: '', compareB: '', forecastFor: '' };
+const pages = { inicio: 'Puntajes de ingreso a San Marcos', explorar: 'Cortes de admisión', comparar: 'Comparar puntajes', estimacion: 'Simular un corte', datos: 'Fuentes y metodología' };
 const byId = id => data.carreras.find(c => c.id === id);
 const rowFor = (career, period = state.period) => career?.historial.find(r => r.proceso === period);
 const displayName = career => nombre(career.nombre);
@@ -113,6 +113,34 @@ function exportCareer(career) {
   download(`${career.etiqueta.replace(/[^a-z0-9]+/g,'-')}.csv`, toCSV(headers, career.historial.map(r => [career.etiqueta,career.sede,r.proceso,r.registros,r.examenes_validos,r.ingresantes_primera,r.ingresantes_segunda,r.corte_primera,r.corte_segunda])));
   notify('Histórico agregado descargado.');
 }
+function homePage() {
+  root.innerHTML = `<section class="home-hero" aria-labelledby="home-title">
+    <div class="home-intro">
+      <p class="home-period">Resultados de ${p(data.procesos[0])} a ${p(data.ultimo_proceso)}</p>
+      <h1 id="home-title">Puntajes de ingreso a San Marcos</h1>
+      <p>Busca una carrera y revisa con qué puntaje se ingresó en cada proceso.</p>
+      <a class="home-cta" href="#explorar">Buscar mi carrera <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="home-escudo">
+      <img src="/imagenes/escudo-unmsm.png" alt="Escudo de la Universidad Nacional Mayor de San Marcos" width="414" height="483" fetchpriority="high">
+    </div>
+  </section>
+  <section class="home-tools" aria-label="Herramientas">
+    <a href="#explorar">
+      <h2>Explorar carreras <span aria-hidden="true">↗</span></h2>
+      <p>Revisa los cortes por sede, proceso y opción de ingreso.</p>
+    </a>
+    <a href="#comparar">
+      <h2>Comparar puntajes <span aria-hidden="true">↗</span></h2>
+      <p>Mira dos carreras lado a lado o compara tu puntaje con un corte pasado.</p>
+    </a>
+    <a href="#estimacion">
+      <h2>Simular un corte <span aria-hidden="true">↗</span></h2>
+      <p>Prueba el modelo con datos históricos y revisa qué tan cerca estuvo.</p>
+    </a>
+  </section>`;
+}
+
 function explorePage() {
   const summary = data.resumen.find(r => r.proceso === state.period);
   const totalLabels = data.carreras.filter(c => rowFor(c)?.observado).length;
@@ -177,9 +205,10 @@ function forecastResult(career) {
       <p>Último corte observado: <strong>${n(variables[0], 3)}</strong> puntos</p>`
       : '<p>Este programa necesita cortes en los dos procesos inmediatamente anteriores para generar una estimación.</p>'}
     <details class="result-evaluation">
-      <summary>Evaluación del modelo</summary>
-      <p>Error absoluto medio en ${p(evaluation.proceso_prueba)} (${evaluation.filas_prueba} casos): <strong>${n(evaluation.mae_modelo, 1)} puntos</strong> con Random Forest y <strong>${n(evaluation.mae_ultimo_corte, 1)} puntos</strong> al repetir el último corte.</p>
-      ${detail ? `<p>Corte real de este programa: ${n(detail.real, 3)} puntos. Estimación en la prueba: ${n(detail.estimado, 1)} puntos.</p>` : ''}
+      <summary>¿Qué tan cerca estuvo el modelo?</summary>
+      <p>En la prueba de ${p(evaluation.proceso_prueba)}, el modelo se alejó del corte real por <strong>${n(evaluation.mae_modelo, 1)} puntos en promedio</strong> (${evaluation.filas_prueba} casos). Usar el corte anterior como estimación dio un error promedio de <strong>${n(evaluation.mae_ultimo_corte, 1)} puntos</strong>.</p>
+      <p>Por ejemplo, si se estiman 1200 puntos y el corte fue 1150, el error es de 50 puntos. Cuanto menor sea el promedio, más cerca estuvieron las estimaciones en esa prueba.</p>
+      ${detail ? `<p>Para esta carrera, el modelo estimó ${n(detail.estimado, 1)} puntos en la prueba. El corte fue ${n(detail.real, 3)}.</p>` : ''}
       <a class="text-link" href="#datos">Ver metodología</a>
     </details>
   </div>`;
@@ -226,14 +255,33 @@ function forecastPage() {
 
 function dataPage() {
   root.innerHTML = header('Fuentes y metodología', 'Cobertura del histórico, cálculo de cortes y evaluación del modelo.') +
-    `<div class="info-grid"><section class="panel panel-pad copy"><h2>Los datos de esta versión</h2><p>Se cargó <code>${e(data.archivo_fuente)}</code>: ${n(data.total_registros)} registros de ${p(data.procesos[0])} a ${p(data.ultimo_proceso)}. En la web solo se publican resúmenes por carrera y proceso, sin nombres ni códigos de postulantes.</p>
-    <p>El primer repositorio contiene la extracción de procesos antiguos con Python y la importación de archivos de Web Scraper para el formato nuevo. Esta web no vuelve a descargar resultados ni realiza scraping.</p>
-    <h2>Cómo se calculan los cortes</h2><p>Primera opción: mínimo puntaje de los registros con <code>obs = ingreso</code>, agrupados por <code>carrera_1</code> y proceso. Segunda opción: mínimo con <code>obs = ingreso_2</code>, agrupado por su destino <code>carrera_2</code>.</p>
-    <p>Los registros de una carrera son quienes la eligieron en primera opción, incluidas las ausencias. Sus ingresantes de segunda opción pueden proceder de otras carreras. Por eso no calculamos una tasa mezclando ambos conteos.</p>
-    <h2>Carreras, nombres y sedes</h2><p>No se han fusionado nombres por similitud. Una etiqueta puede representar una carrera, una sede o una variante de nombre. Las etiquetas sin sufijo se muestran como «Sin sede en etiqueta»; no se deduce Lima.</p><p>Un proceso sin registros no demuestra que una carrera haya cerrado. Tampoco se confunde una primera aparición con su fecha de creación. Las equivalencias deben confirmarse en el repositorio de datos antes de volver a exportar.</p>
-    <h2>Lo que falta comprobar</h2><p>Este CSV no identifica modalidades de admisión ni contiene las vacantes oficiales. La web no inventa esos filtros y el modelo no usa esos datos. Deben verificarse la cobertura de las fuentes y los cambios en las reglas y escalas entre procesos antes de utilizar estimaciones actuales.</p></section>
-    <div class="section-stack"><section class="panel panel-pad"><p class="eyebrow">COBERTURA</p><h2>El archivo, en cifras</h2><div class="plain-stat"><span>Registros de origen</span><strong>${n(data.total_registros)}</strong></div><div class="plain-stat"><span>Etiquetas carrera / sede</span><strong>${data.carreras.length}</strong></div><div class="plain-stat"><span>Procesos</span><strong>${data.procesos.length}</strong></div><div class="plain-stat"><span>Último proceso cargado</span><strong>${p(data.ultimo_proceso)}</strong></div><p class="inline-note">El número de etiquetas no es un recuento oficial de carreras vigentes.</p><div class="download-row"><button id="download-all">Descargar resumen CSV ↓</button><button id="download-json">Datos agregados JSON ↓</button></div></section>
-    <section class="panel panel-pad copy"><h2>Un modelo sencillo</h2><p>Random Forest con 100 árboles, profundidad máxima 6 y un mínimo de 3 observaciones por hoja. Usa solo información de los dos procesos anteriores: cortes, puntajes de ingresantes, exámenes válidos y cambios entre procesos.</p><p>Se reserva el último proceso completo para medir error frente a repetir el corte anterior. Después se ajusta el modelo final con todo el histórico disponible. Los parámetros no se han elegido probando múltiples combinaciones sobre ese último proceso.</p><p>La predicción ocurre en tu navegador. El archivo JSON contiene los árboles entrenados en Python; no es un chatbot y no usa una API de IA.</p><p class="inline-note">Requiere dos procesos consecutivos con cortes y no crea predicciones para series incompletas. No se han calculado intervalos de incertidumbre.</p></section></div></div>`;
+    `<div class="info-grid"><section class="panel panel-pad copy">
+      <h2>De dónde salen los puntajes</h2>
+      <p>El histórico reúne ${n(data.total_registros)} registros de ${p(data.procesos[0])} a ${p(data.ultimo_proceso)}. La web muestra cifras por carrera y proceso, sin nombres ni códigos de postulantes.</p>
+      <h2>Qué es el corte</h2>
+      <p>Es el puntaje más bajo entre las personas que ingresaron a una carrera en un proceso. Calculamos un corte para quienes ingresaron en primera opción y otro para quienes ingresaron en segunda opción.</p>
+      <p>La cifra de registros cuenta a quienes eligieron esa carrera como primera opción, incluidas las ausencias. Quienes entraron en segunda opción pueden haber postulado primero a otra carrera.</p>
+      <h2>Cómo leer los nombres y las sedes</h2>
+      <p>La web conserva los nombres del archivo original. Una misma carrera puede aparecer con variantes de nombre o con sedes distintas. Cuando el nombre no indica una sede, aparece «Sin sede en etiqueta».</p>
+      <h2>Qué falta en el histórico</h2>
+      <p>El archivo no incluye las modalidades de admisión ni las vacantes oficiales. Antes de usar estimaciones para un examen futuro, habría que actualizar los datos y revisar si cambiaron las reglas o la escala de puntajes.</p>
+      <details class="model-details">
+        <summary>Archivo y columnas de origen</summary>
+        <p>Fuente: <code>${e(data.archivo_fuente)}</code>. La primera opción agrupa los casos <code>obs = ingreso</code> por <code>carrera_1</code>. La segunda agrupa <code>obs = ingreso_2</code> por <code>carrera_2</code>. Ambos se agrupan también por proceso.</p>
+      </details>
+    </section>
+    <div class="section-stack"><section class="panel panel-pad"><h2>Descargar el histórico</h2><div class="plain-stat"><span>Registros de origen</span><strong>${n(data.total_registros)}</strong></div><div class="plain-stat"><span>Etiquetas de carrera y sede</span><strong>${data.carreras.length}</strong></div><div class="plain-stat"><span>Procesos</span><strong>${data.procesos.length}</strong></div><div class="plain-stat"><span>Último proceso</span><strong>${p(data.ultimo_proceso)}</strong></div><div class="download-row"><button id="download-all">Descargar CSV ↓</button><button id="download-json">Descargar JSON ↓</button></div></section>
+    <section class="panel panel-pad copy">
+      <h2>Cómo se prueba el modelo</h2>
+      <p>Para cada carrera, el modelo usa datos de los dos procesos anteriores, como los cortes y la cantidad de personas que rindieron el examen. Se probó con un proceso completo que se había reservado para la evaluación.</p>
+      <h3>¿Qué significa el error promedio?</h3>
+      <p>Si el modelo estima 1200 puntos y el corte real es 1150, se alejó por 50 puntos. Se promedia esa distancia para todos los casos de la prueba, tanto si la estimación quedó por arriba como si quedó por debajo. Esta medida se llama error absoluto medio (MAE).</p>
+      <details class="model-details">
+        <summary>Detalles técnicos</summary>
+        <p>Random Forest con 100 árboles, profundidad máxima de 6 y mínimo de 3 observaciones por hoja. La prueba compara el modelo con usar el último corte como estimación. Una vez terminada la evaluación, el modelo final se entrena con todo el histórico disponible y se exporta para ejecutarlo en el navegador.</p>
+        <p>El modelo requiere dos procesos consecutivos con cortes. El error promedio resume la prueba histórica. Para estimar un rango de incertidumbre haría falta otro cálculo.</p>
+      </details>
+    </section></div></div>`;
   document.querySelector('#download-all').addEventListener('click', () => {
     const rows = data.carreras.flatMap(c => c.historial.map(r => [c.etiqueta,c.sede,r.proceso,r.observado,r.registros,r.ingresantes_primera,r.ingresantes_segunda,r.corte_primera,r.corte_segunda]));
     download('historico-unmsm-agregado.csv',toCSV(['etiqueta','sede','proceso','observado','registros_primera','ingresantes_primera','ingresantes_segunda_destino','corte_primera','corte_segunda'],rows));
@@ -243,13 +291,14 @@ function dataPage() {
 
 function render() {
   const route = location.hash.slice(1);
-  state.page = Object.hasOwn(pages, route) ? route : 'explorar';
+  state.page = Object.hasOwn(pages, route) ? route : 'inicio';
+  root.classList.toggle('site-main--home', state.page === 'inicio');
   document.querySelectorAll('[data-page]').forEach(link => {
     const active = link.dataset.page === state.page;
     if (active) link.setAttribute('aria-current','page'); else link.removeAttribute('aria-current');
   });
   document.title = `${pages[state.page]} · Admisión en datos UNMSM`;
-  ({explorar:explorePage,comparar:comparePage,estimacion:forecastPage,datos:dataPage})[state.page]();
+  ({inicio:homePage,explorar:explorePage,comparar:comparePage,estimacion:forecastPage,datos:dataPage})[state.page]();
 }
 async function start() {
   try {
