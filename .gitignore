@@ -1,0 +1,10 @@
+node_modules/
+.vercel/
+.env*
+!.env.example
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pkl
+*.joblib
+*resultados_limpio_total*.csv

@@ -1,0 +1,14 @@
+{
+  "name": "unmsm-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Históricos de admisión UNMSM y un modelo experimental exportado desde Python.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node servidor.mjs",
+    "start": "node servidor.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build": "node --test tests/*.test.mjs"
+  }
+}
