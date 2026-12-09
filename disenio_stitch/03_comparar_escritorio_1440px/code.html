@@ -1,0 +1,269 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comparar puntajes — Admisión en datos · UNMSM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6B1020',
+        'on-primary': '#F7F1E3',
+        'primary-dark': '#4A0A16',
+        'on-primary-dark': '#F7F1E3',
+        'accent': '#C9A227',
+        'on-accent': '#4A0A16',
+        'surface': '#F7F1E3',
+        'on-surface': '#1C1517',
+        'surface-alt': '#EDE4CE',
+        'on-surface-alt': '#1C1517',
+        'on-surface-variant': '#6F6568',
+        'outline': '#D9CDB0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section': '120px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'data': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['80px', { lineHeight: '84px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'data-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra superior en granate -->
+    <header class="bg-primary text-on-primary border-b border-accent/20">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../portada-desktop/PortadaDesktop.html" class="font-headline text-headline-sm text-on-primary hover:text-accent transition-colors duration-state-change">
+          Admisión en datos
+        </a>
+        <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-gutter-md lg:gap-gutter-xl">
+          <a href="../explorador-desktop/ExploradorDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change">Carreras</a>
+          <a href="../comparar-desktop/CompararDesktop.html" aria-current="page" class="font-label text-label-lg text-on-primary border-b-2 border-accent pb-0.5">Comparar</a>
+          <a href="../simular-desktop/SimularDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change">Simular</a>
+          <a href="../metodologia-desktop/MetodologiaDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change">Metodología</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 relative overflow-hidden">
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <pattern id="dots-cream-comp" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1" fill="#D9CDB0" fill-opacity="0.65"></circle>
+          </pattern>
+        </defs>
+        <rect x="1260" y="0" width="180" height="160" fill="url(#dots-cream-comp)"></rect>
+        <circle cx="1410" cy="90" r="175" stroke="#D9CDB0" stroke-width="1"></circle>
+        <circle cx="1410" cy="90" r="235" stroke="#D9CDB0" stroke-opacity="0.6" stroke-width="1"></circle>
+        <circle cx="30" cy="860" r="180" stroke="#D9CDB0" stroke-width="1"></circle>
+        <circle cx="30" cy="860" r="240" stroke="#D9CDB0" stroke-opacity="0.6" stroke-width="1"></circle>
+      </svg>
+      <section class="relative z-10 max-w-6xl mx-auto px-gutter-lg py-section-sm">
+        <div class="flex flex-col gap-gutter-md border-b border-outline pb-gutter-xl mb-gutter-xl">
+          <span class="font-label text-label-sm uppercase tracking-widest text-primary">02 — Comparar</span>
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance">
+            Comparar dos carreras y tu puntaje
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            Contrasta la evolución histórica de dos escuelas profesionales lado a lado y verifica en qué procesos habría alcanzado tu puntaje.
+          </p>
+        </div>
+
+        <!-- Dos selectores de carrera lado a lado, cada uno con su gráfico -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl mb-section-sm">
+          <!-- Carrera A -->
+          <div class="lg:col-span-6 border border-outline p-gutter-xl flex flex-col gap-gutter-lg">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-primary">Carrera A</span>
+              <select class="w-full px-4 py-3 bg-surface text-on-surface font-body text-body-md border border-outline rounded-sm focus:border-primary focus:ring-0 focus:outline-none">
+                <option selected>Ingeniería de Sistemas · Lima</option>
+                <option>Medicina Humana · Lima</option>
+                <option>Derecho · Lima</option>
+                <option>Ingeniería Industrial · Lima</option>
+              </select>
+            </label>
+
+            <svg viewBox="0 0 460 170" class="w-full h-40 overflow-visible" role="img" aria-label="Gráfico histórico de Ingeniería de Sistemas">
+              <line x1="40" y1="140" x2="440" y2="140" stroke="#D9CDB0" stroke-width="1"></line>
+              <line x1="40" y1="80" x2="440" y2="80" stroke="#D9CDB0" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="40" y1="20" x2="440" y2="20" stroke="#D9CDB0" stroke-width="1" stroke-dasharray="3 3"></line>
+              <text x="32" y="143" text-anchor="end" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">1150</text>
+              <text x="32" y="83" text-anchor="end" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">1230</text>
+              <text x="32" y="23" text-anchor="end" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">1310</text>
+              <polyline fill="none" stroke="#6B1020" stroke-width="2.5" points="60,96 150,74 240,82 330,52 420,38"></polyline>
+              <circle cx="60" cy="96" r="3.5" fill="#6B1020"></circle>
+              <circle cx="150" cy="74" r="3.5" fill="#6B1020"></circle>
+              <circle cx="240" cy="82" r="3.5" fill="#6B1020"></circle>
+              <circle cx="330" cy="52" r="3.5" fill="#6B1020"></circle>
+              <circle cx="420" cy="38" r="4" fill="#6B1020"></circle>
+              <text x="60" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2023-II</text>
+              <text x="150" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2024-I</text>
+              <text x="240" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2024-II</text>
+              <text x="330" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2025-I</text>
+              <text x="420" y="160" text-anchor="middle" fill="#1C1517" font-weight="600" font-size="11" font-family="Inter, sans-serif">2025-II</text>
+            </svg>
+
+            <div class="flex items-center justify-between gap-gutter-sm border-t border-outline pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-variant">Último corte 2025-II (1.ª opción)</span>
+              <span class="font-display text-headline-md text-primary tabular-nums">1286.25</span>
+            </div>
+          </div>
+
+          <!-- Carrera B -->
+          <div class="lg:col-span-6 border border-outline p-gutter-xl flex flex-col gap-gutter-lg">
+            <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-on-surface-variant">Carrera B</span>
+              <select class="w-full px-4 py-3 bg-surface text-on-surface font-body text-body-md border border-outline rounded-sm focus:border-primary focus:ring-0 focus:outline-none">
+                <option>Ingeniería de Sistemas · Lima</option>
+                <option>Medicina Humana · Lima</option>
+                <option selected>Derecho · Lima</option>
+                <option>Ingeniería Industrial · Lima</option>
+              </select>
+            </label>
+
+            <svg viewBox="0 0 460 170" class="w-full h-40 overflow-visible" role="img" aria-label="Gráfico histórico de Derecho">
+              <line x1="40" y1="140" x2="440" y2="140" stroke="#D9CDB0" stroke-width="1"></line>
+              <line x1="40" y1="80" x2="440" y2="80" stroke="#D9CDB0" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="40" y1="20" x2="440" y2="20" stroke="#D9CDB0" stroke-width="1" stroke-dasharray="3 3"></line>
+              <text x="32" y="143" text-anchor="end" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">1100</text>
+              <text x="32" y="83" text-anchor="end" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">1180</text>
+              <text x="32" y="23" text-anchor="end" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">1260</text>
+              <polyline fill="none" stroke="#C9A227" stroke-width="2.5" points="60,84 150,76 240,64 330,68 420,51"></polyline>
+              <circle cx="60" cy="84" r="3.5" fill="#C9A227"></circle>
+              <circle cx="150" cy="76" r="3.5" fill="#C9A227"></circle>
+              <circle cx="240" cy="64" r="3.5" fill="#C9A227"></circle>
+              <circle cx="330" cy="68" r="3.5" fill="#C9A227"></circle>
+              <circle cx="420" cy="51" r="4" fill="#C9A227"></circle>
+              <text x="60" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2023-II</text>
+              <text x="150" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2024-I</text>
+              <text x="240" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2024-II</text>
+              <text x="330" y="160" text-anchor="middle" fill="#6F6568" font-size="11" font-family="Inter, sans-serif">2025-I</text>
+              <text x="420" y="160" text-anchor="middle" fill="#1C1517" font-weight="600" font-size="11" font-family="Inter, sans-serif">2025-II</text>
+            </svg>
+
+            <div class="flex items-center justify-between gap-gutter-sm border-t border-outline pt-gutter-md">
+              <span class="font-body text-body-md text-on-surface-variant">Último corte 2025-II (1.ª opción)</span>
+              <span class="font-display text-headline-md text-on-surface tabular-nums">1218.75</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campo Tu puntaje y resultado claro por proceso -->
+        <div class="bg-surface-alt border border-outline p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-primary">Tu puntaje</span>
+              <input type="number" value="1240.00" class="w-full px-4 py-3 bg-surface text-on-surface font-data text-data-lg tabular-nums border border-outline rounded-sm focus:border-primary focus:ring-0 focus:outline-none">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Comparación directa contra los cortes históricos de primera opción.
+              </span>
+            </label>
+          </div>
+
+          <div class="lg:col-span-8 overflow-x-auto">
+            <table class="w-full text-left border-collapse border-t border-b border-outline">
+              <thead>
+                <tr class="border-b border-outline">
+                  <th scope="col" class="py-3 pr-4 font-label text-label-sm uppercase tracking-widest text-on-surface">Proceso</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-sm uppercase tracking-widest text-on-surface">Ingeniería de Sistemas</th>
+                  <th scope="col" class="py-3 pl-4 font-label text-label-sm uppercase tracking-widest text-on-surface">Derecho</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-outline">
+                  <td class="py-3.5 pr-4 font-data text-body-md tabular-nums font-medium">2025-II</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">— No alcanzaría (corte 1286.25)</td>
+                  <td class="py-3.5 pl-4 font-body text-body-md font-medium text-primary">✓ Ingresaría (corte 1218.75)</td>
+                </tr>
+                <tr class="border-b border-outline">
+                  <td class="py-3.5 pr-4 font-data text-body-md tabular-nums font-medium">2025-I</td>
+                  <td class="py-3.5 px-4 font-body text-body-md text-on-surface">— No alcanzaría (corte 1268.00)</td>
+                  <td class="py-3.5 pl-4 font-body text-body-md font-medium text-primary">✓ Ingresaría (corte 1196.50)</td>
+                </tr>
+                <tr class="border-b border-outline">
+                  <td class="py-3.5 pr-4 font-data text-body-md tabular-nums font-medium">2024-II</td>
+                  <td class="py-3.5 px-4 font-body text-body-md font-medium text-primary">✓ Ingresaría (corte 1228.50)</td>
+                  <td class="py-3.5 pl-4 font-body text-body-md font-medium text-primary">✓ Ingresaría (corte 1201.00)</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 pr-4 font-data text-body-md tabular-nums font-medium">2024-I</td>
+                  <td class="py-3.5 px-4 font-body text-body-md font-medium text-primary">✓ Ingresaría (corte 1234.00)</td>
+                  <td class="py-3.5 pl-4 font-body text-body-md font-medium text-primary">✓ Ingresaría (corte 1185.25)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="relative overflow-hidden bg-primary-dark text-on-primary-dark border-t border-accent/20">
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice" fill="none">
+        <circle cx="1380" cy="140" r="110" stroke="#C9A227" stroke-opacity="0.18" stroke-width="1"></circle>
+        <circle cx="1380" cy="140" r="170" stroke="#C9A227" stroke-opacity="0.12" stroke-width="1"></circle>
+        <circle cx="80" cy="10" r="95" stroke="#C9A227" stroke-opacity="0.14" stroke-width="1"></circle>
+      </svg>
+      <div class="relative z-10 max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <p class="font-headline text-headline-sm text-on-primary-dark">Desarrollado por Luis Mario Saldaña</p>
+          <p class="font-body text-body-md text-on-primary-dark">Proyecto independiente, sin afiliación oficial con la UNMSM</p>
+        </div>
+        <a href="https://www.linkedin.com/in/mario-saldana-sanchez/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 bg-transparent text-accent font-label text-label-lg rounded-sm border border-accent hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+          LinkedIn
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

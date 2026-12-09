@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admisión en datos · UNMSM — Portada</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#6B1020',
+        'on-primary': '#F7F1E3',
+        'primary-dark': '#4A0A16',
+        'on-primary-dark': '#F7F1E3',
+        'accent': '#C9A227',
+        'on-accent': '#4A0A16',
+        'surface': '#F7F1E3',
+        'on-surface': '#1C1517',
+        'surface-alt': '#EDE4CE',
+        'on-surface-alt': '#1C1517',
+        'on-surface-variant': '#6F6568',
+        'outline': '#D9CDB0',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '64px',
+        'section': '120px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'data': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['80px', { lineHeight: '84px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '600' }],
+        'data-lg': ['17px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Barra superior en granate -->
+    <header class="bg-primary text-on-primary border-b border-accent/20">
+      <div class="max-w-6xl mx-auto px-gutter-lg py-5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <a href="../portada-desktop/PortadaDesktop.html" class="font-headline text-headline-sm text-on-primary hover:text-accent transition-colors duration-state-change">
+          Admisión en datos
+        </a>
+        <nav aria-label="Navegación principal" class="flex flex-wrap items-center gap-gutter-md lg:gap-gutter-xl">
+          <a href="../explorador-desktop/ExploradorDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change">Carreras</a>
+          <a href="../comparar-desktop/CompararDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change">Comparar</a>
+          <a href="../simular-desktop/SimularDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change">Simular</a>
+          <a href="../metodologia-desktop/MetodologiaDesktop.html" class="font-label text-label-lg text-on-primary hover:text-accent transition-colors duration-state-change">Metodología</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero con textura geométrica sutil -->
+      <section class="relative overflow-hidden bg-primary text-on-primary min-h-[870px] flex items-center border-b border-outline" data-stitch-vh="min-h-[870px]===min-h-[85vh]">
+        <!-- Patrón geométrico decorativo: círculos concéntricos concentrados a la derecha detrás del escudo -->
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice" fill="none">
+          <!-- Círculos grandes rellenos sutiles para profundidad plana -->
+          <circle cx="1380" cy="740" r="320" fill="#5D0D1B"></circle>
+          <circle cx="980" cy="-60" r="240" fill="#5D0D1B"></circle>
+          <circle cx="1160" cy="410" r="460" fill="#741324" fill-opacity="0.45"></circle>
+          <!-- Círculos concéntricos de línea fina 1px concentrados detrás del escudo y desvaneciéndose a la izquierda -->
+          <circle cx="1120" cy="410" r="210" stroke="#C9A227" stroke-opacity="0.2" stroke-width="1"></circle>
+          <circle cx="1120" cy="410" r="285" stroke="#7F1A2C" stroke-width="1"></circle>
+          <circle cx="1120" cy="410" r="365" stroke="#C9A227" stroke-opacity="0.16" stroke-width="1"></circle>
+          <circle cx="1120" cy="410" r="450" stroke="#7F1A2C" stroke-width="1"></circle>
+          <circle cx="1120" cy="410" r="545" stroke="#C9A227" stroke-opacity="0.1" stroke-width="1"></circle>
+          <circle cx="1120" cy="410" r="650" stroke="#7F1A2C" stroke-opacity="0.65" stroke-width="1"></circle>
+          <circle cx="1120" cy="410" r="770" stroke="#7F1A2C" stroke-opacity="0.35" stroke-width="1"></circle>
+          <!-- Círculo secundario cortado por el borde inferior derecho -->
+          <circle cx="1390" cy="120" r="180" stroke="#C9A227" stroke-opacity="0.15" stroke-width="1"></circle>
+        </svg>
+
+        <div class="relative z-10 max-w-6xl mx-auto px-gutter-lg py-section-sm w-full grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span class="font-label text-label-sm uppercase tracking-widest text-accent">
+              UNMSM · 2023-II A 2025-II
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance">
+              Puntajes de ingreso a San Marcos
+            </h1>
+            <p class="font-body text-body-lg text-on-primary max-w-prose text-pretty">
+              Busca una carrera y revisa con qué puntaje se ingresó en cada proceso.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <a href="../explorador-desktop/ExploradorDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-6 py-3.5 bg-accent text-on-accent font-label text-label-lg rounded-sm border border-accent hover:bg-surface hover:text-primary hover:border-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Buscar mi carrera</span>
+              </a>
+              <!-- COMPONENT: button-secondary-dark -->
+              <a href="https://github.com/MBreadd/Admision-Predictor" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary-dark" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-6 py-3.5 bg-transparent text-on-primary font-label text-label-lg rounded-sm border border-on-primary hover:bg-primary-dark transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex items-center lg:justify-end">
+            <div class="relative w-72 h-72 lg:w-96 lg:h-96 flex items-center justify-center">
+              <div aria-hidden="true" class="absolute inset-0 rounded-full border border-accent"></div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtEfdM_tZm8dRqFfPI-_CE2ON96HxChoZSuOvyCFyefQmZCHu6ox-Gz0abcfWz0Mh4NEHJH4Gv_DA6gqDMou04GTWdeyxoctNaUxHAOa5blhhoWPh3oNOwNbviostnC9X7lZVK21gHb1F9zUpJ5NwG-lScBtTceOiFKBdqX2eNwceYeZNhFlAUbAtfe-VIVIEfe2teCrrjZjMMx7oabpigIwJGLCD3As3eXv1oEOqz2-0_38c" alt="Escudo de la Universidad Nacional Mayor de San Marcos" class="w-60 h-60 lg:w-80 lg:h-80 object-contain rounded-full">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tres accesos editoriales con textura sutil en bordes -->
+      <section class="relative overflow-hidden bg-surface py-section-sm lg:py-section">
+        <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <pattern id="dots-cream-portada" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1" fill="#D9CDB0" fill-opacity="0.7"></circle>
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="180" height="160" fill="url(#dots-cream-portada)"></rect>
+          <circle cx="40" cy="560" r="160" stroke="#D9CDB0" stroke-width="1"></circle>
+          <circle cx="40" cy="560" r="220" stroke="#D9CDB0" stroke-opacity="0.6" stroke-width="1"></circle>
+          <circle cx="1410" cy="70" r="150" stroke="#D9CDB0" stroke-width="1"></circle>
+          <circle cx="1410" cy="70" r="210" stroke="#D9CDB0" stroke-opacity="0.6" stroke-width="1"></circle>
+        </svg>
+        <div class="relative z-10 max-w-6xl mx-auto px-gutter-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 border-t border-b border-outline">
+            <!-- 01 -->
+            <article class="lg:col-span-4 py-gutter-xl lg:pr-gutter-xl border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-display text-headline-lg text-primary tabular-nums">01</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Explorar carreras</h2>
+                <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  Buscador, filtros por sede y proceso, cortes de primera y segunda opción, gráfico histórico y descarga CSV.
+                </p>
+              </div>
+              <div>
+                <a href="../explorador-desktop/ExploradorDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-dark border-b border-primary pb-0.5 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Explorar carreras</span>
+                  <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" stroke-linejoin="miter"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- 02 -->
+            <article class="lg:col-span-4 py-gutter-xl lg:px-gutter-xl border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-display text-headline-lg text-primary tabular-nums">02</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Comparar puntajes</h2>
+                <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  Gráfico de dos carreras lado a lado y un campo para comparar tu puntaje con cortes pasados.
+                </p>
+              </div>
+              <div>
+                <a href="../comparar-desktop/CompararDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-dark border-b border-primary pb-0.5 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Comparar puntajes</span>
+                  <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" stroke-linejoin="miter"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <!-- 03 -->
+            <article class="lg:col-span-4 py-gutter-xl lg:pl-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col gap-gutter-md">
+                <span class="font-display text-headline-lg text-primary tabular-nums">03</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Simular un corte</h2>
+                <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                  Selector de carrera, botón para generar la estimación y panel de resultados con el último corte observado como referencia. Simulación histórica para 2026-I.
+                </p>
+              </div>
+              <div>
+                <a href="../simular-desktop/SimularDesktop.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 font-label text-label-lg text-primary hover:text-primary-dark border-b border-primary pb-0.5 transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Simular un corte</span>
+                  <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="square" stroke-linejoin="miter"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="relative overflow-hidden bg-primary-dark text-on-primary-dark border-t border-accent/20">
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMid slice" fill="none">
+        <circle cx="1380" cy="140" r="110" stroke="#C9A227" stroke-opacity="0.18" stroke-width="1"></circle>
+        <circle cx="1380" cy="140" r="170" stroke="#C9A227" stroke-opacity="0.12" stroke-width="1"></circle>
+        <circle cx="80" cy="10" r="95" stroke="#C9A227" stroke-opacity="0.14" stroke-width="1"></circle>
+      </svg>
+      <div class="relative z-10 max-w-6xl mx-auto px-gutter-lg py-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-1">
+          <p class="font-headline text-headline-sm text-on-primary-dark">Desarrollado por Luis Mario Saldaña</p>
+          <p class="font-body text-body-md text-on-primary-dark">Proyecto independiente, sin afiliación oficial con la UNMSM</p>
+        </div>
+        <a href="https://www.linkedin.com/in/mario-saldana-sanchez/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-5 py-2.5 bg-transparent text-accent font-label text-label-lg rounded-sm border border-accent hover:bg-accent hover:text-on-accent transition-colors duration-state-change">
+          LinkedIn
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

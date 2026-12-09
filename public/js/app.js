@@ -119,7 +119,10 @@ function homePage() {
       <p class="home-period">Resultados de ${p(data.procesos[0])} a ${p(data.ultimo_proceso)}</p>
       <h1 id="home-title">Puntajes de ingreso a San Marcos</h1>
       <p>Busca una carrera y revisa con qué puntaje se ingresó en cada proceso.</p>
-      <a class="home-cta" href="#explorar">Buscar mi carrera <span aria-hidden="true">→</span></a>
+      <div class="home-actions">
+        <a class="home-cta" href="#explorar">Buscar mi carrera <span aria-hidden="true">→</span></a>
+        <a class="home-cta home-cta--repo" href="https://github.com/MBreadd/Admision-Predictor" target="_blank" rel="noopener noreferrer" aria-label="Repositorio en GitHub (abre en una pestaña nueva)">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
     <div class="home-escudo">
       <img src="/imagenes/escudo-unmsm.png" alt="Escudo de la Universidad Nacional Mayor de San Marcos" width="414" height="483" fetchpriority="high">

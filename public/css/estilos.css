@@ -23,6 +23,7 @@ body {
 
 .site-header {
   padding-inline: clamp(16px, 4vw, 56px);
+  border-top: 3px solid var(--wine);
   border-bottom: 1px solid var(--border);
   background: #fff;
 }
@@ -41,7 +42,7 @@ body {
   display: inline-flex;
   gap: 11px;
   align-items: center;
-  color: #15334c;
+  color: var(--wine-dark);
   text-decoration: none;
   font: 700 19px/1.15 Georgia, "Times New Roman", serif;
 }
@@ -104,9 +105,9 @@ body {
 
 .home-hero {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  min-height: 490px;
-  background: #163953;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  min-height: 500px;
+  background: #851f33;
   color: #fffaf0;
 }
 
@@ -116,7 +117,8 @@ body {
   justify-content: center;
   align-items: flex-start;
   min-width: 0;
-  padding: clamp(28px, 5vw, 76px);
+  padding: clamp(28px, 4.5vw, 64px);
+  padding-right: clamp(20px, 2.5vw, 38px);
 }
 
 .home-intro .home-period {
@@ -127,9 +129,9 @@ body {
 }
 
 .home-hero h1 {
-  max-width: 12ch;
+  max-width: 14ch;
   margin: 0;
-  font: 700 clamp(45px, 6.1vw, 86px)/.99 Georgia, "Times New Roman", serif;
+  font: 700 clamp(45px, 5.5vw, 79px)/1 Georgia, "Times New Roman", serif;
   letter-spacing: -.055em;
   text-wrap: balance;
 }
@@ -137,9 +139,15 @@ body {
 .home-intro p {
   max-width: 39ch;
   margin: 23px 0 27px;
-  color: #ecf2f4;
+  color: #fcecee;
   font-size: 17px;
   line-height: 1.55;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .home-cta {
@@ -150,15 +158,27 @@ body {
   padding: 10px 16px;
   border: 1px solid transparent;
   border-radius: 4px;
-  background: #f6cb59;
-  color: #192c3c;
+  background: #f6d777;
+  color: #40101b;
   text-decoration: none;
   font-weight: 700;
 }
 
 .home-cta:hover {
-  border-color: #f6cb59;
+  border-color: #f6d777;
   background: #fff0c3;
+}
+
+.home-cta--repo {
+  gap: 9px;
+  border-color: #f2b9be;
+  background: transparent;
+  color: #fffaf0;
+}
+
+.home-cta--repo:hover {
+  border-color: #fffaf0;
+  background: #6b1728;
 }
 
 .home-cta:focus-visible {
@@ -166,11 +186,26 @@ body {
 }
 
 .home-escudo {
+  position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   min-width: 0;
-  padding: clamp(26px, 5vw, 72px);
-  background: #f3c34e;
+  padding: clamp(26px, 4vw, 58px);
+}
+
+.home-escudo::before {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 390px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid #b25563;
+  border-radius: 50%;
+  background: #75182a;
+  content: "";
 }
 
 .home-escudo img {
@@ -179,7 +214,7 @@ body {
   height: auto;
   padding: 15px;
   background: #fff;
-  box-shadow: 9px 9px 0 #163953;
+  box-shadow: 8px 8px 0 #ebc56b;
 }
 
 .home-tools {
@@ -190,21 +225,22 @@ body {
 }
 
 .home-tools a {
+  --tool-accent: var(--wine);
   display: block;
   min-width: 0;
   padding: 18px clamp(15px, 2.25vw, 29px) 22px;
   border: 1px solid var(--border);
-  border-top: 3px solid #315c75;
+  border-top: 3px solid var(--tool-accent);
   background: #fff;
   text-decoration: none;
 }
 
 .home-tools a:nth-child(2) {
-  border-top-color: #b87715;
+  --tool-accent: #b87715;
 }
 
 .home-tools a:nth-child(3) {
-  border-top-color: var(--wine);
+  --tool-accent: #a3444f;
 }
 
 .home-tools a:hover {
@@ -216,7 +252,7 @@ body {
   justify-content: space-between;
   align-items: baseline;
   gap: 10px;
-  color: #163953;
+  color: var(--wine-dark);
   font: 700 23px/1.2 Georgia, "Times New Roman", serif;
   letter-spacing: -.025em;
 }
@@ -537,13 +573,18 @@ details summary {
   }
 
   .home-escudo {
-    padding: 24px 20px 29px;
+    padding: 12px 20px 35px;
+  }
+
+  .home-escudo::before {
+    width: 170px;
+    top: calc(50% - 10px);
   }
 
   .home-escudo img {
-    width: 143px;
+    width: 132px;
     padding: 8px;
-    box-shadow: 5px 5px 0 #163953;
+    box-shadow: 5px 5px 0 #ebc56b;
   }
 }
 
@@ -556,18 +597,8 @@ details summary {
 
   .home-tools a {
     padding: 13px 16px 15px;
-    border-left: 3px solid #315c75;
+    border-left: 3px solid var(--tool-accent);
     border-top-width: 1px;
-    border-top-color: var(--border);
-  }
-
-  .home-tools a:nth-child(2) {
-    border-left-color: #b87715;
-    border-top-color: var(--border);
-  }
-
-  .home-tools a:nth-child(3) {
-    border-left-color: var(--wine);
     border-top-color: var(--border);
   }
 }
